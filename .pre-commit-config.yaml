@@ -24,7 +24,7 @@ repos:
 
       - id: mypy
         name: mypy
-        entry: poetry run mypy
+        entry: poetry run mypy .
         language: system
         types: [python]
-        exclude: ^.*/migrations/
+        pass_filenames: false
