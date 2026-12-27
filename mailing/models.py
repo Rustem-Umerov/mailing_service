@@ -26,3 +26,22 @@ class Recipient(models.Model):
                 name="unique_recipient_email_per_owner",
             ),
         ]
+
+
+class Message(models.Model):
+    """
+    Модель 'Сообщение'. Описывает объект сообщения.
+    """
+
+    subject = models.CharField(max_length=250, verbose_name="Тема письма")
+    body = models.TextField(verbose_name="Текст письма")
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="messages",
+        verbose_name="Владелец",
+    )
+
+    class Meta:
+        verbose_name = "Сообщение"
+        verbose_name_plural = "Сообщения"
