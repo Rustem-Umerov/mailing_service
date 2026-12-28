@@ -122,3 +122,40 @@ class Mailing(models.Model):
             return self.Status.STARTED
 
         return self.Status.COMPLETED
+
+
+class MailingAttempt:
+    """
+    Модель 'Попытка рассылки'. Регистрирует попытку отправки письма
+    конкретному получателю в рамках определённой рассылки.
+    """
+
+    class Status(models.TextChoices):
+        SUCCESS = "success", "Успешно"
+        FAILED = "failed", "Не успешно"
+
+    attempt_time = models.DateTimeField(
+        default=timezone.now, verbose_name="Дата и время попытки"
+    )
+    status = models.CharField(
+        max_length=10, choices=Status.choices, verbose_name="Статус"
+    )
+    server_response = models.TextField(
+        blank=True, verbose_name="Ответ почтового сервера"
+    )
+    mailing = models.ForeignKey(
+        Mailing,
+        on_delete=models.CASCADE,
+        related_name="attempts",
+        verbose_name="Рассылка",
+    )
+    recipient = models.ForeignKey(
+        Recipient,
+        on_delete=models.CASCADE,
+        related_name="mailing_attempts",
+        verbose_name="Получатель",
+    )
+
+    class Meta:
+        verbose_name = "Попытка отправки письма"
+        verbose_name_plural = "Попытки отправки писем"
