@@ -124,7 +124,7 @@ class Mailing(models.Model):
         return self.Status.COMPLETED
 
 
-class MailingAttempt:
+class MailingAttempt(models.Model):
     """
     Модель 'Попытка рассылки'. Регистрирует попытку отправки письма
     конкретному получателю в рамках определённой рассылки.
